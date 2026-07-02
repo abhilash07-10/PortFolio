@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhilash B — Full-Stack Developer & QA Engineer</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --navy: #0F1D35;
+      --teal: #0D9488;
+      --teal-light: #CCFBF1;
+      --teal-dark: #0A7A70;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --text: #1F2937;
+      --card-shadow: 0 2px 16px rgba(15, 29, 53, 0.07);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--navy);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-logo span {
+      color: var(--teal);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 5% 60px;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.45;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 760px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--teal);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--navy);
+      letter-spacing: -2px;
+      margin-bottom: 0.4rem;
+    }
+
+    h1 .cursor {
+      display: inline-block;
+      width: 4px;
+      height: 0.85em;
+      background: var(--teal);
+      vertical-align: middle;
+      margin-left: 4px;
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    .hero-sub {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 1.6rem;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 2.4rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--navy);
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stat .num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -1px;
+    }
+
+    .hero-stat .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 80px 5%;
+    }
+
+    .section-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--teal);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.8px;
+      margin-bottom: 2.5rem;
+    }
+
+    h2 .accent {
+      color: var(--teal);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      font-size: 0.97rem;
+    }
+
+    .about-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .badge {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .about-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .about-card-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-card-row:last-child {
+      border-bottom: none;
+    }
+
+    .about-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--teal-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .about-card-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .about-card-val {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* ── SKILLS ── */
+    #skills {
+      background: var(--bg);
+    }
+
+    .skills-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--teal);
+      box-shadow: var(--card-shadow);
+    }
+
+    .skill-card-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 0.9rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .skill-tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* ── PROJECTS ── */
+    #projects {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--teal);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: var(--teal);
+      transform: translateY(-3px);
+      box-shadow: var(--card-shadow);
+    }
+
+    .project-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .project-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--teal);
+      margin-bottom: 0.8rem;
+    }
+
+    .project-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.7rem;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .stack-tag {
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience {
+      background: var(--bg);
+    }
+
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 800px;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.4rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .exp-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .exp-badge {
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .exp-company {
+      font-size: 0.9rem;
+      color: var(--teal);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .exp-duration {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .exp-bullets li {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .exp-bullets li::before {
+      content: '→';
+      color: var(--teal);
+      flex-shrink: 0;
+      font-weight: 600;
+      margin-top: 0.05em;
+    }
+
+    /* ── EDUCATION ── */
+    #education {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .edu-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      transition: border-color 0.2s;
+    }
+
+    .edu-card:hover {
+      border-color: var(--teal);
+    }
+
+    .edu-degree {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-univ {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .edu-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .edu-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      background: var(--teal-light);
+      color: var(--teal-dark);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--navy);
+    }
+
+    #contact .section-tag {
+      color: var(--teal);
+    }
+
+    #contact h2 {
+      color: #fff;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .contact-desc {
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.8;
+      font-size: 0.97rem;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover {
+      color: var(--teal);
+    }
+
+    .contact-link-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .contact-link:hover .contact-link-icon {
+      background: rgba(13, 148, 136, 0.25);
+    }
+
+    .contact-cta {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .contact-cta p {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.85rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .contact-cta .btn-primary {
+      margin: 0 auto;
+      display: inline-flex;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080F1C;
+      color: rgba(255, 255, 255, 0.3);
+      text-align: center;
+      padding: 1.4rem 5%;
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+
+      .about-grid,
+      .contact-grid,
+      .edu-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav .nav-links {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -1px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">AB<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="mailto:abhilash.b200207@gmail.com" class="btn-primary"
+      style="font-size:0.82rem;padding:0.55rem 1.1rem;">Hire Me</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Available for opportunities · Bengaluru, India</div>
+      <h1>Abhilash B<span class="cursor"></span></h1>
+      <p class="hero-sub">Full-Stack Developer & Software QA Engineer</p>
+      <p class="hero-desc">
+        MCA candidate building and shipping full-stack web applications while ensuring
+        they actually work — from REST API integration to end-to-end test case execution.
+        I bridge development and quality so products land right the first time.
+      </p>
+      <div class="hero-btns">
+        <a href="mailto:abhilash.b200207@gmail.com" class="btn-primary">✉ Get in Touch</a>
+        <a href="https://github.com/abhilash07-10" target="_blank" class="btn-ghost">⌥ GitHub</a>
+        <a href="https://linkedin.com/in/abhilash-b" target="_blank" class="btn-ghost">↗ LinkedIn</a>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-stat"><span class="num">4+</span><span class="label">Projects shipped</span></div>
+        <div class="hero-stat"><span class="num">8.8</span><span class="label">MCA CGPA</span></div>
+        <div class="hero-stat"><span class="num">2026</span><span class="label">Graduating</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="about-grid fade-in">
+        <div class="about-text">
+          <div class="section-tag">// about me</div>
+          <h2>Dev who tests.<br /><span class="accent">Tester who builds.</span></h2>
+          <p>
+            I'm Abhilash, an MCA student at Sapthagiri NPS University with a genuine
+            interest in both building and breaking software. Most developers throw their
+            code over the wall to QA — I do both sides, which means I catch things early.
+          </p>
+          <p>
+            My stack spans React, Node.js, Flask, and Python on the build side, and
+            Postman, manual testing, and STLC-based test planning on the quality side.
+            During my internship at Tri-Pillar Solutions, I led the team building the
+            Card Progress Tracker and owned QA from test case design to release sign-off.
+          </p>
+          <div class="about-badges">
+            <span class="badge">Open to Full-Time</span>
+            <span class="badge">Open to Internships</span>
+            <span class="badge">Bengaluru / Remote</span>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-row">
+            <div class="about-icon">🎓</div>
+            <div>
+              <div class="about-card-label">Degree</div>
+              <div class="about-card-val">MCA · Sapthagiri NPS University</div>
+            </div>
+          </div>
+          <div class="about-card-row">
+            <div class="about-icon">📍</div>
+            <div>
+              <div class="about-card-label">Location</div>
+              <div class="about-card-val">Bengaluru, Karnataka</div>
+            </div>
+          </div>
+          <div class="about-card-row">
+            <div class="about-icon">📧</div>
+            <div>
+              <div class="about-card-label">Email</div>
+              <div class="about-card-val">abhilash.b200207@gmail.com</div>
+            </div>
+          </div>
+          <div class="about-card-row">
+            <div class="about-icon">🌐</div>
+            <div>
+              <div class="about-card-label">Languages</div>
+              <div class="about-card-val">English · Kannada · Hindi · Telugu</div>
+            </div>
+          </div>
+          <div class="about-card-row">
+            <div class="about-icon">📱</div>
+            <div>
+              <div class="about-card-label">Phone</div>
+              <div class="about-card-val">+91 74834 15336</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-inner fade-in">
+      <div class="section-tag">// what i work with</div>
+      <h2>Technical <span class="accent">Skills</span></h2>
+      <div class="skills-groups">
+        <div class="skill-card">
+          <div class="skill-card-label">Languages</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">JavaScript (Basics)</span>
+            <span class="skill-tag">Java (Basics)</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-label">Frontend</div>
+          <div class="skill-tags">
+            <span class="skill-tag">React.js</span>
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-label">Backend</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Express.js</span>
+            <span class="skill-tag">Flask</span>
+            <span class="skill-tag">REST APIs</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-label">Databases</div>
+          <div class="skill-tags">
+            <span class="skill-tag">MongoDB</span>
+            <span class="skill-tag">MySQL</span>
+            <span class="skill-tag">PostgreSQL</span>
+            <span class="skill-tag">SQLite</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-label">Testing & QA</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Manual Testing</span>
+            <span class="skill-tag">Functional</span>
+            <span class="skill-tag">Regression</span>
+            <span class="skill-tag">Smoke & Sanity</span>
+            <span class="skill-tag">API Testing</span>
+            <span class="skill-tag">Postman</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-label">Concepts & Tools</div>
+          <div class="skill-tags">
+            <span class="skill-tag">OOP</span>
+            <span class="skill-tag">SDLC</span>
+            <span class="skill-tag">STLC</span>
+            <span class="skill-tag">Agile/Scrum</span>
+            <span class="skill-tag">Git & GitHub</span>
+            <span class="skill-tag">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-inner fade-in">
+      <div class="section-tag">// things i've built</div>
+      <h2>Featured <span class="accent">Projects</span></h2>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-num">01</div>
+          <div class="project-title">AI-Based Insider Threat Detection & Secure File Sharing</div>
+          <p class="project-desc">
+            A secure file-sharing platform with AI-driven threat detection using YOLOv8 for
+            real-time monitoring, employee messaging, and automated PDF security reports.
+            Conducted functional and integration testing; validated threat-detection accuracy
+            and debugged Socket.IO event handling.
+          </p>
+          <div class="project-stack">
+            <span class="stack-tag">React.js</span>
+            <span class="stack-tag">Flask</span>
+            <span class="stack-tag">MongoDB</span>
+            <span class="stack-tag">YOLOv8</span>
+            <span class="stack-tag">Socket.IO</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-num">02</div>
+          <div class="project-title">Card Progress Tracker</div>
+          <p class="project-desc">
+            A task and team management platform with role-based access control, progress
+            tracking, and card-based workflows. Designed and executed API test cases
+            in Postman to validate REST endpoints, covering request/response accuracy,
+            status codes, and edge case handling.
+          </p>
+          <div class="project-stack">
+            <span class="stack-tag">HTML</span>
+            <span class="stack-tag">CSS</span>
+            <span class="stack-tag">Python Flask</span>
+            <span class="stack-tag">PostgreSQL</span>
+            <span class="stack-tag">Postman</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-num">03</div>
+          <div class="project-title">Travel Expense Splitter</div>
+          <p class="project-desc">
+            A full-stack expense-management app with JWT-based authentication, group
+            management, and real-time balance tracking. Performed end-to-end functional
+            testing of REST APIs using Postman; validated 15+ scenarios including edge
+            cases for split calculations.
+          </p>
+          <div class="project-stack">
+            <span class="stack-tag">MongoDB</span>
+            <span class="stack-tag">Express</span>
+            <span class="stack-tag">React.js</span>
+            <span class="stack-tag">Node.js</span>
+            <span class="stack-tag">JWT</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-num">04</div>
+          <div class="project-title">Health Horizon — Healthcare Appointment System</div>
+          <p class="project-desc">
+            A web-based appointment booking system to streamline patient-doctor scheduling
+            and improve interaction. Performed systematic functional and regression testing;
+            identified and fixed 8 scheduling logic defects, reducing booking errors.
+          </p>
+          <div class="project-stack">
+            <span class="stack-tag">Flask</span>
+            <span class="stack-tag">SQLite</span>
+            <span class="stack-tag">Python</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-inner fade-in">
+      <div class="section-tag">// work experience</div>
+      <h2>Internship <span class="accent">Experience</span></h2>
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-title">Software Development & QA Intern</div>
+          <span class="exp-badge">Team Lead</span>
+        </div>
+        <div class="exp-company">Tri-Pillar Solutions LLP</div>
+        <div class="exp-duration">Oct 2025 – Nov 2025 · Bengaluru</div>
+        <ul class="exp-bullets">
+          <li>Led development of the Card Progress Tracker (HTML, CSS, Flask, PostgreSQL), coordinating tasks across the
+            team and ensuring timely delivery.</li>
+          <li>Drove full SDLC involvement — from requirement analysis and REST API integration to QA testing and
+            deployment.</li>
+          <li>Designed and executed test cases in Postman for role-based access, task tracking, and core API flows;
+            achieved zero critical bugs at release.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-inner fade-in">
+      <div class="section-tag">// academic background</div>
+      <h2>Education</h2>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-degree">Master of Computer Applications (MCA)</div>
+          <div class="edu-univ">Sapthagiri NPS University, Bengaluru (Autonomous)</div>
+          <div class="edu-row">
+            <span class="edu-pill">Expected 2026</span>
+            <span class="edu-pill">CGPA: 8.8 / 10</span>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+          <div class="edu-univ">KLE Society's Degree College, Bangalore University</div>
+          <div class="edu-row">
+            <span class="edu-pill">2024</span>
+            <span class="edu-pill">CGPA: 7.3 / 10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner fade-in">
+      <div class="contact-grid">
+        <div>
+          <div class="section-tag">// let's connect</div>
+          <h2 style="color:#fff;">Open to <span class="accent">Opportunities</span></h2>
+          <p class="contact-desc">
+            Whether you're looking for a developer, a QA engineer, or someone who can do both —
+            I'd love to hear from you. Currently open to full-time roles and internships
+            starting mid-2026.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:abhilash.b200207@gmail.com" class="contact-link">
+              <span class="contact-link-icon">✉</span>
+              abhilash.b200207@gmail.com
+            </a>
+            <a href="tel:+917483415336" class="contact-link">
+              <span class="contact-link-icon">📱</span>
+              +91 74834 15336
+            </a>
+            <a href="https://linkedin.com/in/abhilash-b" target="_blank" class="contact-link">
+              <span class="contact-link-icon">💼</span>
+              linkedin.com/in/abhilash-b
+            </a>
+            <a href="https://github.com/abhilash07-10" target="_blank" class="contact-link">
+              <span class="contact-link-icon">⌥</span>
+              github.com/abhilash07-10
+            </a>
+          </div>
+        </div>
+        <div class="contact-cta">
+          <p>Want to see what I've been building? Check out my GitHub — projects are public with READMEs.</p>
+          <a href="https://github.com/abhilash07-10" target="_blank" class="btn-primary">View GitHub Profile ↗</a>
+          <br /><br />
+          <p>Or send me a message directly:</p>
+          <a href="mailto:abhilash.b200207@gmail.com" class="btn-ghost"
+            style="margin:0 auto;display:inline-flex;border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);">✉
+            Send Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Built by Abhilash B · abhilash.b200207@gmail.com · Bengaluru 2025
+  </footer>
+
+  <script>
+    // Scroll fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Nav active highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--teal)' : '';
+      });
+    });
+  </script>
+</body>
+
+</html>
